@@ -291,3 +291,27 @@ dialog::backdrop{background:#080706be;backdrop-filter:blur(8px)}
 .plain-hero .hero-body{position:relative;inset:auto;width:100%;transform:none;opacity:1}
 .about-layout{grid-template-columns:1fr!important}
 .service-card{min-height:170px;padding-bottom:70px}
+
+.plain-hero{display:block;height:320svh;padding:0;overflow:visible}
+.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.chair-3d{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.chair-3d canvas{display:block}
+.plain-hero .hero-body{position:relative;z-index:2;pointer-events:none;opacity:calc(1 - var(--zoom,0) * 2.2)}
+.plain-hero .hero-body a{pointer-events:auto}
+@media(max-width:860px){.hero-pin{align-items:flex-end;padding-bottom:40px}}
+.hero-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:calc(1 - var(--zoom,0) * 2);background:linear-gradient(90deg,rgb(8 6 4 / .85),transparent 58%)}
+@media(max-width:860px){.hero-pin::after{background:linear-gradient(0deg,rgb(8 6 4 / .96) 35%,transparent 70%)}}
+
+.plain-hero .hero-body{opacity:calc(1 - var(--zoom,0) * 4)}
+.wordmark{font-family:'DM Sans Variable';font-weight:800;font-size:clamp(3.6rem,10vw,8.5rem);line-height:.9;letter-spacing:.04em;text-transform:uppercase;color:#e9ddc4}
+.wordmark small{display:block;font-size:.19em;letter-spacing:.7em;color:#c29f62;margin-top:12px}
+.tagline{text-transform:uppercase;letter-spacing:.1em;color:#d8c9a8}
+.hero-second{position:absolute;z-index:2;left:6vw;max-width:380px;opacity:var(--second,0);pointer-events:none}
+.hero-second h2{margin:8px 0 14px}
+.hero-second p{margin-bottom:14px}
+.hero-second a{pointer-events:auto;visibility:visible}
+@media(max-width:860px){.hero-second{bottom:40px;right:6vw}}
+#home h1.wordmark{font-family:'DM Sans Variable',sans-serif;font-weight:800;font-size:clamp(3.6rem,10vw,8.5rem);line-height:.9;letter-spacing:.04em;text-transform:uppercase}
+#home h1.wordmark small{font-size:.19em;letter-spacing:.6em}
+#home .hero-second h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.1;text-transform:uppercase;color:#e9ddc4}
+#home .hero-second em{color:#c29f62}
